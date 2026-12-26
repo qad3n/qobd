@@ -13,7 +13,7 @@ static const char *colors[] =
 	[LOG_DEBUG] = DEBUG
 };
 
-// buggy; sometimes does not revert to default color
+// sometimes does not revert to default color
 void logPrint(log_level_t level, const char *fmt, ...)
 {
 	va_list args;

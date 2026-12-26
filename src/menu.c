@@ -6,16 +6,9 @@
 #include <time.h>
 #include <unistd.h>
 
-// idk
 extern int readRPM(int fd, int *rpm);
 extern int readVIN(int fd, char *vin, size_t len);
 
-// not really set up to add other menus properly but will do
-// eventually when i am doing dtc reading and clearing
-
-// i did not finish moving everything to terminal.h
-
-// live data loop
 static int showLiveData(int fd)
 {
 	int rpm = 0, lastRpm = -1;
@@ -40,7 +33,6 @@ static int showLiveData(int fd)
 		printf("\nPress 'b' to go back, or 'q' to quit...");
 		flushOut();
 
-		// mfw no toLower
 		char ch = getChar();
 		if (ch == 'b' || ch == 'B')
 		{
@@ -53,18 +45,16 @@ static int showLiveData(int fd)
 			return 0;
 		}
 
-		usleep(40); // needs some amount of delay or cpu load will be 100%
+		usleep(40);
 	}
 }
 
-// menu entry point, call from main.c
 void drawMenu(int fd)
 {
 	char vin[18];
 	if (readVIN(fd, vin, sizeof(vin)) < 0)
 		snprintf(vin, sizeof(vin), "empty");
 
-	// set random terminal seed
 	srand((unsigned int)time(NULL));
 	setRawMode();
 	hideCursor();
@@ -75,14 +65,11 @@ void drawMenu(int fd)
 
 		printf("\nVIN: %s\n", vin);
 		printf("[1] Live data\n");
-		//printf("[2] Show pending DTCs\n");
-		//printf("[3] Show permanent DTCs\n");
-		//printf("[4] Clear DTCs\n");
 		printf("\nChoose an option or 'q' to quit: ");
 
 		flushOut();
 
-		// blocking get char
+		// blocking unlike getChar
 		int ch = getchar();
 		if (ch == 'q' || ch == 'Q' || ch == '5')
 			break;
@@ -91,8 +78,6 @@ void drawMenu(int fd)
 
 		if (ch == '1')
 			menuStatus = showLiveData(fd);
-		//else if (ch == '2')
-			//menuStatus = whatever(fd);
 		if (!menuStatus)
 			break;
 	}

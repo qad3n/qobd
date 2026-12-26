@@ -9,7 +9,6 @@
 #define WHITE "\033[97m"
 #define RESET "\033[0m"
 
-// dumb
 #define DEBUG GRAY
 #define WARNING YELLOW
 #define ERROR RED

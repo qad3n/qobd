@@ -4,8 +4,6 @@
 #include <stddef.h>
 #include <string.h>
 
-// stolen and reformatted
-
 static inline char *toASCII(const char *src, size_t srcLen, char *dst, size_t dstSize)
 {
 	if (!src || !dst || dstSize == 0)
@@ -54,4 +52,4 @@ inline char *toHEX(const unsigned char *bytes, size_t byteLen, char *hexBuf, siz
 	return hexBuf;
 }
 
-#endif // QOBD_MATH_H
+#endif

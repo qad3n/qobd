@@ -11,8 +11,6 @@
 
 int main(void)
 {
-	// open serial to elm327 usb
-	// file descriptor
 	int fd = initUSB("/dev/ttyUSB0");
 	if (fd < 0)
 	{
@@ -20,7 +18,6 @@ int main(void)
 		return 1;
 	}
 
-	//initialize elm & obd2 protocols
 	if (initOBD(fd))
 	{
 		LOG_ERROR("adapter/vehicle not ready");
@@ -28,10 +25,8 @@ int main(void)
 		return 1;
 	}
 
-	// start the program
 	drawMenu(fd);
 
-	// close and exit properly when program is closed
 	close(fd);
 	return 0;
 }
