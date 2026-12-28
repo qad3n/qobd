@@ -7,7 +7,7 @@
 #include "obd.h"
 #include "logger.h"
 
-// only tested on one vehicle
+// tested on one vehicle only
 int readVIN(int fd, char *vin, size_t len)
 {
 	if (!vin || len < 18)

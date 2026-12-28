@@ -51,11 +51,11 @@ int readPID(int serialFd, const char *cmd, unsigned char *outBuf, size_t outLen,
 	if (sscanf(cmd, "%2x%2x", &mode, &pid) != 2)
 		return -1;
 
-	// positive response sets bit 6
+	// positive response set bit 6
 	const unsigned int hdrMode = (mode + 0x40U) & 0xFFU;
 	const unsigned int hdrPid = pid;
 
-	// service 09 replies carry a record index byte
+	// service 09 reply carry record index byte
 	const bool mode09 = (mode == 0x09);
 
 	size_t idx = 0;
@@ -71,7 +71,7 @@ int readPID(int serialFd, const char *cmd, unsigned char *outBuf, size_t outLen,
 	size_t copied = 0;
 	while (idx < numVals && copied < outLen)
 	{
-		// some adapters repeat the header per can fragment
+		// some adapters repeat header per can fragment
 		if (hexVals[idx] == hdrMode && idx + 1 < numVals && hexVals[idx + 1] == hdrPid)
 		{
 			idx += 2;
@@ -124,7 +124,7 @@ int initOBD(int fd)
 	{
 		LOG_WARNING("obd2 device unreachable on first protocol attempt... retrying");
 
-		// newer cars need the longer wait
+		// newer cars need longer wait
 		len = sendElmCmd(fd, "AT SP 0", respBuf, sizeof(respBuf), 5000000, true);
 
 		if (len <= 0)
@@ -142,7 +142,7 @@ int initOBD(int fd)
 		return -1;
 	}
 
-	// ecu keeps responding a while after key off
+	// ecu keep responding after key off
 	LOG_DEBUG("ELM ECU SERVICE PROBE COMMAND");
 	len = sendElmCmd(fd, "0100", respBuf, sizeof(respBuf), 200000, true);
 	if (len <= 0) 
@@ -174,7 +174,7 @@ int initOBD(int fd)
 	}
 
 	float voltage = strtof(respBuf, NULL);
-	// usb power alone reads near zero volts
+	// usb power alone read near zero volts
 	if (voltage <= 1.0f)
 	{
 		LOG_ERROR("vehicle battery not detected or health is too low: %.2fv detected\n", voltage);

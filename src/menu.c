@@ -69,7 +69,6 @@ void drawMenu(int fd)
 
 		flushOut();
 
-		// blocking unlike getChar
 		int ch = getchar();
 		if (ch == 'q' || ch == 'Q' || ch == '5')
 			break;

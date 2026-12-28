@@ -50,7 +50,7 @@ int cfgUSB(int fd)
 	cfg.c_oflag &= ~(tcflag_t)OPOST;
 
 	cfg.c_cc[VMIN] = 0;
-	// tenths of a second
+	// tenths of second
 	cfg.c_cc[VTIME] = 10;
 
 	LOG_DEBUG("setting baud rate");
@@ -107,7 +107,7 @@ ssize_t sendElmCmd(int fd, const char *cmd, char *resp, size_t max, useconds_t d
 		idleLoops = 0;
 		total += r;
 
-		// elm prompt ends the response
+		// elm prompt end response
 		if (resp[total - 1] == '>')
 			break;
 	}
